@@ -23,7 +23,9 @@ import {
   Menu,
   Instagram,
   Facebook,
-  Twitter
+  Twitter,
+  Sparkles,
+  Smile
 } from 'lucide-react';
 
 // --- Types ---
@@ -32,7 +34,7 @@ interface Product {
   id: string;
   name: string;
   price: number;
-  category: 'Jewelry' | 'Gift Boxes' | 'Accessories';
+  category: 'Bracelets' | 'Necklaces' | 'Earrings' | 'Phone Charms' | 'Custom Orders' | 'Gift Sets';
   image: string;
   isTrending?: boolean;
   stock: number;
@@ -60,70 +62,70 @@ interface OrderDetails {
 const PRODUCTS: Product[] = [
   {
     id: '1',
-    name: 'Celestial Gold Layer',
-    price: 42.00,
-    category: 'Jewelry',
-    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800',
+    name: 'Strawberry Milkshake Bracelet',
+    price: 22.00,
+    category: 'Bracelets',
+    image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=800',
     isTrending: true,
-    stock: 3,
+    stock: 5,
   },
   {
     id: '2',
-    name: 'The Self-Care Scoop',
-    price: 65.00,
-    category: 'Gift Boxes',
-    image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800',
-    stock: 10,
+    name: 'Cherry Blossom Necklace',
+    price: 35.00,
+    category: 'Necklaces',
+    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800',
+    stock: 12,
     discount: 15,
   },
   {
     id: '3',
-    name: 'Silk Dream Scrunchie Set',
-    price: 18.00,
-    category: 'Accessories',
+    name: 'Starry Sky Phone Charm',
+    price: 15.00,
+    category: 'Phone Charms',
     image: 'https://images.unsplash.com/photo-1631730359585-38a4935cbb4e?auto=format&fit=crop&q=80&w=800',
-    stock: 5,
-  },
-  {
-    id: '4',
-    name: 'Morning Pearl Hoops',
-    price: 35.00,
-    category: 'Jewelry',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800',
     stock: 8,
   },
   {
+    id: '4',
+    name: 'Pearl Daisy Earrings',
+    price: 25.00,
+    category: 'Earrings',
+    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800',
+    stock: 6,
+  },
+  {
     id: '5',
-    name: 'Midnight Star Pendant',
-    price: 48.00,
-    category: 'Jewelry',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800',
+    name: 'Custom Name Bead Bracelet',
+    price: 28.00,
+    category: 'Custom Orders',
+    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800',
     isTrending: true,
-    stock: 2,
+    stock: 10,
   },
   {
     id: '6',
-    name: 'Pastel Cloud Clips',
-    price: 12.00,
-    category: 'Accessories',
-    image: 'https://images.unsplash.com/photo-1617391654484-2894196c2cc9?auto=format&fit=crop&q=80&w=800',
-    stock: 15,
-  },
-  {
-    id: '7',
-    name: 'Golden Hour Bundle',
-    price: 85.00,
-    category: 'Gift Boxes',
-    image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&q=80&w=800',
+    name: 'Cloud Nine Gift Set',
+    price: 45.00,
+    category: 'Gift Sets',
+    image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800',
     stock: 4,
   },
   {
+    id: '7',
+    name: 'Kawaii Bear Necklace',
+    price: 32.00,
+    category: 'Necklaces',
+    image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&q=80&w=800',
+    stock: 7,
+  },
+  {
     id: '8',
-    name: 'Rose Whisper Earrings',
-    price: 28.00,
-    category: 'Jewelry',
+    name: 'Peachy Heart Earrings',
+    price: 18.00,
+    category: 'Earrings',
     image: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&q=80&w=800',
-    stock: 6,
+    stock: 3,
   }
 ];
 
@@ -131,31 +133,34 @@ const PRODUCTS: Product[] = [
 
 const Navbar = ({ cartCount, onOpenCart, onOpenWishlist }: { cartCount: number; onOpenCart: () => void; onOpenWishlist: () => void }) => {
   return (
-    <nav className="sticky top-0 z-40 w-full bg-background/80 backdrop-blur-md border-b border-pink-300">
+    <nav className="sticky top-0 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-[#FFDCE8] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 gap-2">
+        <div className="flex justify-between items-center h-20 gap-2">
           <div className="flex items-center min-w-0">
-            <span className="text-xl sm:text-2xl font-headline italic text-primary tracking-tight truncate">The Lucky Scoop</span>
+            <span className="text-2xl sm:text-3xl font-headline font-bold text-[#E88BA5] tracking-tight truncate flex items-center gap-2">
+              <Sparkles size={24} className="text-[#F8BBD0]" /> Lilyy Beads
+            </span>
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-sm font-medium text-gray-950 hover:text-primary transition-colors">Home</a>
-            <a href="#shop" className="text-sm font-medium text-gray-950 hover:text-primary transition-colors">Shop All</a>
-            <a href="#categories" className="text-sm font-medium text-gray-950 hover:text-primary transition-colors">Categories</a>
-            <a href="#testimonials" className="text-sm font-medium text-gray-950 hover:text-primary transition-colors">Reviews</a>
+            <a href="#" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Home</a>
+            <a href="#shop" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Shop</a>
+            <a href="#categories" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Custom Orders</a>
+            <a href="#about" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">About</a>
+            <a href="#contact" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Contact</a>
           </div>
 
           <div className="flex items-center space-x-4">
-            <button className="p-2 text-gray-950 hover:text-primary transition-colors">
-              <Search size={20} />
+            <button className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all">
+              <Search size={22} />
             </button>
-            <button onClick={onOpenWishlist} className="p-2 text-gray-950 hover:text-primary transition-colors relative">
-              <Heart size={20} />
+            <button onClick={onOpenWishlist} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative">
+              <Heart size={22} />
             </button>
-            <button onClick={onOpenCart} className="p-2 text-gray-950 hover:text-primary transition-colors relative">
-              <ShoppingBag size={20} />
+            <button onClick={onOpenCart} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative">
+              <ShoppingBag size={22} />
               {cartCount > 0 && (
-                <span className="absolute top-0 right-0 bg-primary text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                <span className="absolute top-0 right-0 bg-[#E88BA5] text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white shadow-sm">
                   {cartCount}
                 </span>
               )}
@@ -178,55 +183,57 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onBuyNow, onAddToWishlist, isWishlisted }) => {
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -8 }}
+      initial={{ opacity: 0, scale: 0.95 }}
+      whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
-      className="group bg-pink-50 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-pink-200"
+      className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-[#FFDCE8]/50"
     >
-      <div className="relative aspect-[4/5] overflow-hidden">
+      <div className="relative aspect-square overflow-hidden bg-[#FFF8FA] p-4">
         <img 
           src={product.image} 
           alt={product.name}
-          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl"
         />
-        <div className="absolute top-3 right-3 flex flex-col gap-2">
-          <button 
+        <div className="absolute top-6 right-6 flex flex-col gap-2">
+          <motion.button 
+            whileTap={{ scale: 0.9 }}
             onClick={() => onAddToWishlist(product)}
-            className={`p-2 rounded-full shadow-sm backdrop-blur-md transition-colors ${isWishlisted ? 'bg-primary text-white' : 'bg-white/80 text-gray-600 hover:text-primary'}`}
+            className={`p-2.5 rounded-full shadow-md backdrop-blur-md transition-all ${isWishlisted ? 'bg-[#E88BA5] text-white' : 'bg-white/90 text-[#4A4A4A] hover:text-[#E88BA5]'}`}
           >
-            <Heart size={18} fill={isWishlisted ? "currentColor" : "none"} />
-          </button>
+            <Heart size={20} fill={isWishlisted ? "currentColor" : "none"} className={isWishlisted ? "animate-pulse" : ""} />
+          </motion.button>
         </div>
         {product.isTrending && (
-          <div className="absolute top-3 left-3 bg-pink-500 text-white text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
-            Trending
+          <div className="absolute top-6 left-6 bg-[#E88BA5] text-white text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-sm">
+            <Sparkles size={12} fill="white" /> TRENDING
           </div>
         )}
         {product.stock <= 3 && (
-          <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-red-500 text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-wider">
+          <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-sm text-[#E88BA5] text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
             Only {product.stock} left
           </div>
         )}
       </div>
-      <div className="p-4">
-        <p className="text-[10px] uppercase tracking-widest text-gray-800 mb-1">{product.category}</p>
-        <h3 className="font-medium text-gray-950 mb-1 group-hover:text-primary transition-colors">{product.name}</h3>
-        <div className="flex items-center gap-2 mb-4">
-          <span className="text-lg font-bold text-gray-950">${product.price.toFixed(2)}</span>
+      <div className="p-6">
+        <p className="text-[11px] font-semibold text-[#E88BA5] mb-2 px-3 py-1 bg-[#FFDCE8]/40 inline-block rounded-full">{product.category}</p>
+        <h3 className="font-bold text-[17px] text-[#4A4A4A] mb-2 leading-tight group-hover:text-[#E88BA5] transition-colors">{product.name}</h3>
+        <div className="flex items-center gap-2 mb-5">
+          <span className="text-xl font-headline font-bold text-[#4A4A4A]">${product.price.toFixed(2)}</span>
           {product.discount && (
-            <span className="text-sm text-gray-700 line-through">${(product.price * (1 + product.discount/100)).toFixed(2)}</span>
+            <span className="text-sm font-medium text-[#4A4A4A]/50 line-through">${(product.price * (1 + product.discount/100)).toFixed(2)}</span>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-3">
           <button 
             onClick={() => onAddToCart(product)}
-            className="bg-primary-container text-on-primary-container py-2.5 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all duration-300"
+            className="bg-[#FFDCE8] text-[#E88BA5] py-3 rounded-2xl text-[13px] font-bold hover:bg-[#E88BA5] hover:text-white transition-all duration-300"
           >
             Add to Cart
           </button>
           <button 
             onClick={() => onBuyNow(product)}
-            className="bg-gray-900 text-white py-2.5 rounded-xl text-xs font-bold hover:bg-gray-800 transition-all duration-300"
+            className="bg-[#E88BA5] text-white py-3 rounded-2xl text-[13px] font-bold hover:bg-[#F8BBD0] transition-all duration-300 shadow-md shadow-[#E88BA5]/20"
           >
             Buy Now
           </button>
@@ -257,60 +264,60 @@ const CartDrawer = ({ isOpen, onClose, items, onUpdateQuantity, onRemove, onChec
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
             className="fixed right-0 top-0 h-full w-full max-w-md bg-background shadow-2xl z-50 flex flex-col"
           >
-            <div className="p-6 border-b border-pink-200 flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-950 flex items-center gap-2">
-                Your Cart <span className="text-sm font-normal text-gray-800">({items.length} items)</span>
+            <div className="p-6 border-b border-[#FFDCE8] flex justify-between items-center bg-[#FFF8FA]">
+              <h2 className="text-xl font-bold text-[#4A4A4A] flex items-center gap-2">
+                Your Cart <span className="text-sm font-normal text-[#4A4A4A]/70">({items.length} items)</span>
               </h2>
-              <button onClick={onClose} className="p-2 hover:bg-pink-100 rounded-full transition-colors">
+              <button onClick={onClose} className="p-2 hover:bg-[#FFDCE8] rounded-full transition-colors text-[#E88BA5]">
                 <X size={24} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center space-y-4">
-                  <div className="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center text-primary">
+                  <div className="w-20 h-20 bg-[#FFDCE8] rounded-full flex items-center justify-center text-[#E88BA5]">
                     <ShoppingBag size={40} />
                   </div>
-                  <h3 className="text-lg font-medium text-gray-950">Your cart is empty</h3>
-                  <p className="text-sm text-gray-900">Looks like you haven't added anything yet!</p>
-                  <button onClick={onClose} className="bg-primary text-white px-8 py-3 rounded-full font-bold text-sm">
+                  <h3 className="text-lg font-medium text-[#4A4A4A]">Your cart is empty</h3>
+                  <p className="text-sm text-[#4A4A4A]/70">Looks like you haven't added anything yet!</p>
+                  <button onClick={onClose} className="bg-[#E88BA5] text-white px-8 py-3 rounded-full font-bold text-sm shadow-md">
                     Start Shopping
                   </button>
                 </div>
               ) : (
                 items.map((item) => (
                   <div key={item.id} className="flex gap-4 group">
-                    <div className="w-24 h-24 rounded-2xl overflow-hidden bg-pink-100 shrink-0">
+                    <div className="w-24 h-24 rounded-2xl overflow-hidden bg-[#FFF8FA] shrink-0 border border-[#FFDCE8]">
                       <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 flex flex-col justify-between py-1">
                       <div>
                         <div className="flex justify-between items-start gap-2">
-                          <h4 className="font-medium text-gray-950 text-sm line-clamp-2 flex-1">{item.name}</h4>
-                          <button onClick={() => onRemove(item.id)} className="text-gray-800 hover:text-red-500 transition-colors shrink-0">
+                          <h4 className="font-medium text-[#4A4A4A] text-sm line-clamp-2 flex-1">{item.name}</h4>
+                          <button onClick={() => onRemove(item.id)} className="text-[#E88BA5] hover:text-red-500 transition-colors shrink-0">
                             <Trash2 size={16} />
                           </button>
                         </div>
-                        <p className="text-primary font-bold text-sm mt-1">${item.price.toFixed(2)}</p>
+                        <p className="text-[#E88BA5] font-bold text-sm mt-1">${item.price.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center justify-between">
-                        <div className="flex items-center border border-pink-200 rounded-lg overflow-hidden">
+                        <div className="flex items-center border border-[#FFDCE8] rounded-lg overflow-hidden bg-[#FFF8FA]">
                           <button 
                             onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
-                            className="p-1.5 hover:bg-pink-100 text-gray-700 transition-colors"
+                            className="p-1.5 hover:bg-[#FFDCE8] text-[#4A4A4A]/80 transition-colors"
                           >
                             <Minus size={14} />
                           </button>
-                          <span className="w-8 text-center text-xs font-bold">{item.quantity}</span>
+                          <span className="w-8 text-center text-xs font-bold text-[#4A4A4A]">{item.quantity}</span>
                           <button 
                             onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}
-                            className="p-1.5 hover:bg-pink-100 text-gray-700 transition-colors"
+                            className="p-1.5 hover:bg-[#FFDCE8] text-[#4A4A4A]/80 transition-colors"
                           >
                             <Plus size={14} />
                           </button>
                         </div>
-                        <p className="text-sm font-bold text-gray-950">${(item.price * item.quantity).toFixed(2)}</p>
+                        <p className="text-sm font-bold text-[#4A4A4A]">${(item.price * item.quantity).toFixed(2)}</p>
                       </div>
                     </div>
                   </div>
@@ -319,24 +326,24 @@ const CartDrawer = ({ isOpen, onClose, items, onUpdateQuantity, onRemove, onChec
             </div>
 
             {items.length > 0 && (
-              <div className="p-6 bg-pink-100/30 border-t border-pink-200 space-y-4">
+              <div className="p-6 bg-[#FFF8FA] border-t border-[#FFDCE8] space-y-4">
                 <div className="space-y-2">
-                  <div className="flex justify-between text-sm text-gray-900">
+                  <div className="flex justify-between text-sm text-[#4A4A4A]/80">
                     <span>Subtotal</span>
                     <span>${subtotal.toFixed(2)}</span>
                   </div>
-                  <div className="flex justify-between text-sm text-gray-900">
+                  <div className="flex justify-between text-sm text-[#4A4A4A]/80">
                     <span>Shipping</span>
-                    <span className="text-green-600 font-medium">FREE</span>
+                    <span className="text-[#E88BA5] font-bold">FREE</span>
                   </div>
-                  <div className="flex justify-between text-lg font-bold text-gray-950 pt-2 border-t border-pink-300">
+                  <div className="flex justify-between text-lg font-bold text-[#4A4A4A] pt-2 border-t border-[#FFDCE8] mt-2">
                     <span>Total</span>
                     <span>${subtotal.toFixed(2)}</span>
                   </div>
                 </div>
                 <button 
                   onClick={onCheckout}
-                  className="w-full bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                  className="w-full bg-[#E88BA5] text-white py-4 rounded-2xl font-bold shadow-lg shadow-[#E88BA5]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 >
                   Proceed to Checkout
                 </button>
@@ -394,11 +401,11 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-2xl bg-background rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+            className="relative w-full max-w-2xl bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-[#FFDCE8]"
           >
-            <div className="p-6 border-b border-pink-200 flex justify-between items-center">
-              <h2 className="text-xl font-bold text-gray-950">Checkout</h2>
-              <button onClick={onClose} className="p-2 hover:bg-pink-100 rounded-full transition-colors">
+            <div className="p-6 border-b border-[#FFDCE8] flex justify-between items-center bg-[#FFF8FA]">
+              <h2 className="text-xl font-bold text-[#4A4A4A]">Checkout 💕</h2>
+              <button onClick={onClose} className="p-2 hover:bg-[#FFDCE8] rounded-full transition-colors text-[#E88BA5]">
                 <X size={24} />
               </button>
             </div>
@@ -406,114 +413,114 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
             <div className="flex-1 overflow-y-auto p-8">
               <div className="flex justify-center mb-8">
                 <div className="flex items-center">
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${step >= 1 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>1</div>
-                  <div className={`w-12 h-0.5 transition-colors ${step >= 2 ? 'bg-primary' : 'bg-gray-200'}`} />
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${step >= 2 ? 'bg-primary text-white' : 'bg-gray-200 text-gray-600'}`}>2</div>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-colors shadow-sm ${step >= 1 ? 'bg-[#E88BA5] text-white' : 'bg-[#FFDCE8]/50 text-[#4A4A4A]/50'}`}>1</div>
+                  <div className={`w-16 h-1 transition-colors ${step >= 2 ? 'bg-[#E88BA5]' : 'bg-[#FFDCE8]/50'}`} />
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-colors shadow-sm ${step >= 2 ? 'bg-[#E88BA5] text-white' : 'bg-[#FFDCE8]/50 text-[#4A4A4A]/50'}`}>2</div>
                 </div>
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 {step === 1 ? (
                   <div className="space-y-4">
-                    <h3 className="text-lg font-bold text-gray-950 mb-4">Shipping Information</h3>
+                    <h3 className="text-lg font-bold text-[#4A4A4A] mb-4">Shipping Information</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-gray-800 uppercase tracking-wider">Full Name</label>
+                        <label className="text-xs font-bold text-[#4A4A4A]/60 uppercase tracking-wider">Full Name</label>
                         <input 
                           required
                           name="name"
                           value={formData.name}
                           onChange={handleInputChange}
-                          className="w-full bg-pink-100/50 border-none rounded-xl p-3 focus:ring-2 focus:ring-primary/20 transition-all text-gray-950"
-                          placeholder="Jane Doe"
+                          className="w-full bg-[#FFF8FA] border-2 border-[#FFDCE8] rounded-2xl p-4 focus:ring-4 focus:ring-[#FFDCE8] focus:border-[#E88BA5] transition-all text-[#4A4A4A] outline-none font-medium"
+                          placeholder="Lily Bead"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="text-xs font-bold text-gray-800 uppercase tracking-wider">Phone Number</label>
+                        <label className="text-xs font-bold text-[#4A4A4A]/60 uppercase tracking-wider">Phone Number</label>
                         <input 
                           required
                           name="phone"
                           value={formData.phone}
                           onChange={handleInputChange}
-                          className="w-full bg-pink-100/50 border-none rounded-xl p-3 focus:ring-2 focus:ring-primary/20 transition-all text-gray-950"
+                          className="w-full bg-[#FFF8FA] border-2 border-[#FFDCE8] rounded-2xl p-4 focus:ring-4 focus:ring-[#FFDCE8] focus:border-[#E88BA5] transition-all text-[#4A4A4A] outline-none font-medium"
                           placeholder="+1 234 567 890"
                         />
                       </div>
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-gray-800 uppercase tracking-wider">Email Address</label>
+                      <label className="text-xs font-bold text-[#4A4A4A]/60 uppercase tracking-wider">Email Address</label>
                       <input 
                         required
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full bg-pink-100/50 border-none rounded-xl p-3 focus:ring-2 focus:ring-primary/20 transition-all text-gray-950"
-                        placeholder="jane@example.com"
+                        className="w-full bg-[#FFF8FA] border-2 border-[#FFDCE8] rounded-2xl p-4 focus:ring-4 focus:ring-[#FFDCE8] focus:border-[#E88BA5] transition-all text-[#4A4A4A] outline-none font-medium"
+                        placeholder="lily@example.com"
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-xs font-bold text-gray-800 uppercase tracking-wider">Shipping Address</label>
+                      <label className="text-xs font-bold text-[#4A4A4A]/60 uppercase tracking-wider">Shipping Address</label>
                       <textarea 
                         required
                         name="address"
                         value={formData.address}
                         onChange={handleInputChange}
                         rows={3}
-                        className="w-full bg-pink-100/50 border-none rounded-xl p-3 focus:ring-2 focus:ring-primary/20 transition-all resize-none text-gray-950"
-                        placeholder="123 Lucky St, Scoop City, 12345"
+                        className="w-full bg-[#FFF8FA] border-2 border-[#FFDCE8] rounded-2xl p-4 focus:ring-4 focus:ring-[#FFDCE8] focus:border-[#E88BA5] transition-all resize-none text-[#4A4A4A] outline-none font-medium"
+                        placeholder="123 Sparkle St, Cute City, 12345"
                       />
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <h3 className="text-lg font-bold text-gray-950 mb-4">Payment Method</h3>
-                    <div className="p-4 border-2 border-primary bg-pink-200 rounded-2xl flex items-center justify-between">
+                    <h3 className="text-lg font-bold text-[#4A4A4A] mb-4">Payment Method</h3>
+                    <div className="p-6 border-2 border-[#E88BA5] bg-[#FFF8FA] rounded-[2rem] flex items-center justify-between shadow-sm">
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center text-primary shadow-sm">
-                          <Truck size={24} />
+                        <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#E88BA5] shadow-sm border border-[#FFDCE8]">
+                          <Truck size={28} />
                         </div>
                         <div>
-                          <p className="font-bold text-gray-950">Cash on Delivery (COD)</p>
-                          <p className="text-xs text-gray-900">Pay when your order arrives</p>
+                          <p className="font-bold text-[#4A4A4A]">Cash on Delivery (COD)</p>
+                          <p className="text-xs text-[#4A4A4A]/70 font-medium">Pay when your cute order arrives</p>
                         </div>
                       </div>
-                      <CheckCircle2 className="text-primary" size={24} />
+                      <CheckCircle2 className="text-[#E88BA5]" size={28} />
                     </div>
                     
-                    <div className="bg-gray-200 p-6 rounded-2xl space-y-4">
-                      <h4 className="font-bold text-gray-950 text-sm uppercase tracking-wider">Order Summary</h4>
-                      <div className="space-y-2">
+                    <div className="bg-[#FFF8FA] p-8 rounded-[2rem] space-y-4 border border-[#FFDCE8]">
+                      <h4 className="font-bold text-[#4A4A4A] text-sm uppercase tracking-wider mb-6 flex items-center gap-2"><Heart size={16} className="text-[#E88BA5]"/> Order Summary</h4>
+                      <div className="space-y-3">
                         {cart.map(item => (
-                          <div key={item.id} className="flex justify-between text-sm">
-                            <span className="text-gray-900">{item.name} x {item.quantity}</span>
-                            <span className="font-medium text-gray-950">${(item.price * item.quantity).toFixed(2)}</span>
+                          <div key={item.id} className="flex justify-between text-[15px] font-medium">
+                            <span className="text-[#4A4A4A]/80">{item.name} x {item.quantity}</span>
+                            <span className="font-bold text-[#4A4A4A]">${(item.price * item.quantity).toFixed(2)}</span>
                           </div>
                         ))}
                       </div>
-                      <div className="pt-4 border-t border-gray-300 flex justify-between items-center font-bold text-lg">
-                        <span className="text-gray-950">Total Amount</span>
-                        <span className="text-primary">${subtotal.toFixed(2)}</span>
+                      <div className="pt-6 border-t border-[#FFDCE8] flex justify-between items-center font-bold text-xl mt-4">
+                        <span className="text-[#4A4A4A]">Total Amount</span>
+                        <span className="text-[#E88BA5]">${subtotal.toFixed(2)}</span>
                       </div>
                     </div>
                   </div>
                 )}
 
-                <div className="pt-4 flex gap-4">
+                <div className="pt-6 flex gap-4">
                   {step === 2 && (
                     <button 
                       type="button"
                       onClick={() => setStep(1)}
-                      className="flex-1 bg-gray-200 text-gray-800 py-4 rounded-2xl font-bold hover:bg-gray-300 transition-all"
+                      className="flex-1 bg-[#FFDCE8]/50 text-[#4A4A4A] py-4 rounded-2xl font-bold hover:bg-[#FFDCE8] transition-all border border-transparent hover:border-[#F8BBD0]"
                     >
                       Back
                     </button>
                   )}
                   <button 
                     type="submit"
-                    className="flex-[2] bg-primary text-white py-4 rounded-2xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    className="flex-[2] bg-[#E88BA5] text-white py-4 rounded-2xl font-bold shadow-lg shadow-[#E88BA5]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                   >
-                    {step === 1 ? 'Continue to Payment' : 'Complete Order'}
+                    {step === 1 ? 'Continue to Payment' : 'Complete Order 💖'}
                   </button>
                 </div>
               </form>
@@ -530,45 +537,46 @@ const OrderSuccess = ({ order, onContinue }: { order: OrderDetails; onContinue: 
     <motion.div 
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="max-w-2xl mx-auto py-20 px-4 text-center"
+      className="max-w-2xl mx-auto py-24 px-4 text-center"
     >
-      <div className="w-24 h-24 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-8">
-        <CheckCircle2 size={48} />
+      <div className="w-28 h-28 bg-[#FFF8FA] text-[#E88BA5] border-4 border-[#FFDCE8] rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl shadow-[#FFDCE8]/40">
+        <Heart size={48} fill="currentColor" className="animate-pulse" />
       </div>
-      <h1 className="text-4xl font-headline italic text-gray-950 mb-4">🎉 Order Successful!</h1>
-      <p className="text-xl text-gray-900 mb-2">Thank you for shopping with us!</p>
-      <p className="text-sm text-gray-800 mb-10 uppercase tracking-widest font-bold">Order ID: {order.id}</p>
+      <h1 className="text-4xl md:text-5xl font-headline font-bold text-[#4A4A4A] mb-4">Order Successful! 🎉</h1>
+      <p className="text-xl text-[#4A4A4A]/80 mb-2 font-medium">Thank you for supporting our small business ✨</p>
+      <p className="text-sm text-[#E88BA5] mb-10 uppercase tracking-widest font-bold bg-[#FFDCE8]/30 inline-block px-4 py-2 rounded-full">Order ID: {order.id}</p>
       
-      <div className="bg-pink-50 rounded-3xl p-8 shadow-sm border border-pink-200 text-left mb-10">
-        <h3 className="font-bold text-gray-950 mb-6 border-b border-pink-200 pb-4">Order Summary</h3>
+      <div className="bg-white rounded-[3rem] p-8 md:p-12 shadow-xl shadow-[#FFDCE8]/20 border border-[#FFDCE8] text-left mb-10 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-32 h-32 bg-[#FFDCE8]/30 rounded-bl-full -z-10" />
+        <h3 className="font-bold text-[#4A4A4A] text-xl mb-6 flex items-center gap-2"><ShoppingBag size={20} className="text-[#E88BA5]" /> Order Summary</h3>
         <div className="space-y-4 mb-6">
           {order.items.map(item => (
-            <div key={item.id} className="flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-lg overflow-hidden bg-pink-100">
+            <div key={item.id} className="flex justify-between items-center bg-[#FFF8FA] p-4 rounded-2xl border border-[#FFDCE8]/50">
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 rounded-xl overflow-hidden bg-white border border-[#FFDCE8]">
                   <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-950 text-sm">{item.name}</p>
-                  <p className="text-xs text-gray-800">Qty: {item.quantity}</p>
+                  <p className="font-bold text-[#4A4A4A] text-[15px] line-clamp-1">{item.name}</p>
+                  <p className="text-xs text-[#E88BA5] font-bold">Qty: {item.quantity}</p>
                 </div>
               </div>
-              <p className="font-bold text-gray-950">${(item.price * item.quantity).toFixed(2)}</p>
+              <p className="font-bold text-[#4A4A4A] text-lg">${(item.price * item.quantity).toFixed(2)}</p>
             </div>
           ))}
         </div>
-        <div className="flex justify-between items-center pt-4 border-t border-pink-200 font-bold text-xl">
-          <span>Total Paid</span>
-          <span className="text-primary">${order.total.toFixed(2)}</span>
+        <div className="flex justify-between items-center pt-6 border-t-2 border-dashed border-[#FFDCE8] font-bold text-2xl mt-8">
+          <span className="text-[#4A4A4A]">Total Paid</span>
+          <span className="text-[#E88BA5] bg-[#FFF8FA] px-4 py-2 rounded-xl">${order.total.toFixed(2)}</span>
         </div>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4 justify-center">
         <button 
           onClick={onContinue}
-          className="bg-primary text-white px-10 py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.05] transition-all"
+          className="bg-[#E88BA5] text-white px-10 py-4 rounded-full font-bold shadow-lg shadow-[#E88BA5]/30 hover:scale-[1.05] hover:bg-[#F8BBD0] transition-all"
         >
-          Continue Shopping
+          Continue Shopping 🎀
         </button>
         <a 
           href="https://wa.me/1234567890" 
@@ -597,11 +605,27 @@ export default function App() {
 
   // Load cart from localStorage
   useEffect(() => {
-    const savedCart = localStorage.getItem('lucky_scoop_cart');
-    if (savedCart) setCart(JSON.parse(savedCart));
+    try {
+      const savedCart = localStorage.getItem('lucky_scoop_cart');
+      if (savedCart) {
+        const parsed = JSON.parse(savedCart);
+        if (Array.isArray(parsed)) setCart(parsed);
+      }
+    } catch (error) {
+      console.error('Failed to parse cart from local storage', error);
+      localStorage.removeItem('lucky_scoop_cart');
+    }
     
-    const savedWishlist = localStorage.getItem('lucky_scoop_wishlist');
-    if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+    try {
+      const savedWishlist = localStorage.getItem('lucky_scoop_wishlist');
+      if (savedWishlist) {
+        const parsed = JSON.parse(savedWishlist);
+        if (Array.isArray(parsed)) setWishlist(parsed);
+      }
+    } catch (error) {
+      console.error('Failed to parse wishlist from local storage', error);
+      localStorage.removeItem('lucky_scoop_wishlist');
+    }
   }, []);
 
   // Save cart to localStorage
@@ -688,37 +712,55 @@ export default function App() {
 
       <main>
         {/* Hero Section */}
-        <section className="relative min-h-[80vh] flex items-center bg-pink-100/30 py-20 lg:py-0">
+        <section className="relative min-h-[85vh] flex items-center bg-gradient-to-br from-[#FFF8FA] via-[#FFDCE8]/30 to-[#F8BBD0]/40 py-20 lg:py-0 overflow-hidden">
           <div className="absolute inset-0 z-0 overflow-hidden">
-            <div className="absolute top-20 left-10 w-64 h-64 bg-pink-300/40 rounded-full blur-3xl animate-pulse" />
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-beige-200/40 rounded-full blur-3xl animate-pulse delay-700" />
+            <motion.div 
+              animate={{ y: [-20, 20, -20], x: [-10, 10, -10], rotate: [0, 5, 0] }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-[20%] left-[10%] opacity-40 text-[#E88BA5]"
+            >
+              <Heart size={64} fill="currentColor" />
+            </motion.div>
+            <motion.div 
+              animate={{ y: [20, -20, 20], x: [10, -10, 10], rotate: [0, -10, 0] }}
+              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute bottom-[20%] right-[10%] opacity-40 text-[#F8BBD0]"
+            >
+              <Sparkles size={80} fill="currentColor" />
+            </motion.div>
+            <div className="absolute top-20 right-20 w-72 h-72 bg-[#FFDCE8]/60 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-0 left-20 w-96 h-96 bg-[#F8BBD0]/40 rounded-full blur-3xl animate-pulse delay-700" />
           </div>
           
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl sm:text-6xl md:text-8xl font-headline italic text-gray-950 leading-[1.1] mb-6 tracking-tight">
-                Cute Accessories <br />
-                <span className="text-primary">That Make You Smile 💖</span>
+              <div className="inline-flex items-center gap-2 bg-white/60 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-[#FFDCE8]">
+                <Sparkles size={16} className="text-[#E88BA5]" />
+                <span className="text-[13px] font-bold text-[#E88BA5] tracking-wide uppercase">New Kawaii Collection</span>
+              </div>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-headline font-bold text-[#4A4A4A] leading-[1.1] mb-6 tracking-tight">
+                Handmade Beads <br />
+                <span className="text-[#E88BA5]">for Cute Souls 🎀</span>
               </h1>
-              <p className="text-xl text-gray-900 mb-10 max-w-lg">
-                Handpicked jewelry, aesthetic gift boxes, and whimsical accessories curated just for you.
+              <p className="text-lg sm:text-xl text-[#4A4A4A]/80 mb-10 max-w-lg leading-relaxed font-medium">
+                Unique bracelets, necklaces and custom creations made with love, sparkles, and happy thoughts!
               </p>
               <div className="flex flex-wrap gap-4">
                 <a 
                   href="#shop"
-                  className="bg-primary text-white px-10 py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.05] transition-all flex items-center gap-2"
+                  className="bg-[#E88BA5] text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-[#E88BA5]/30 hover:scale-[1.05] hover:bg-[#F8BBD0] transition-all flex items-center gap-2"
                 >
-                  Shop Now <ArrowRight size={20} />
+                  Shop Collection <ArrowRight size={20} />
                 </a>
                 <a 
                   href="#categories"
-                  className="bg-background text-gray-950 px-10 py-4 rounded-full font-bold shadow-sm border border-pink-300 hover:bg-pink-100 transition-all"
+                  className="bg-white text-[#E88BA5] px-8 py-4 rounded-full font-bold shadow-md hover:bg-[#FFDCE8]/50 border border-[#FFDCE8] transition-all"
                 >
-                  Explore Collection
+                  Custom Order
                 </a>
               </div>
             </motion.div>
@@ -726,29 +768,29 @@ export default function App() {
             <motion.div 
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
+              transition={{ duration: 1, type: "spring" }}
               className="hidden lg:block relative"
             >
-              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
+              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl shadow-[#E88BA5]/20 rotate-3 hover:rotate-0 transition-transform duration-500 border-8 border-white">
                 <img 
-                  src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=1200" 
+                  src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=1200" 
                   alt="Hero" 
                   className="w-full h-[600px] object-cover"
                 />
               </div>
-              <div className="absolute -bottom-10 -left-10 z-20 bg-background p-6 rounded-3xl shadow-xl -rotate-6">
+              <div className="absolute -bottom-10 -left-10 z-20 bg-white p-6 rounded-3xl shadow-xl border border-[#FFDCE8] -rotate-6">
                 <div className="flex items-center gap-4 mb-2">
                   <div className="flex -space-x-2">
                     {[1,2,3].map(i => (
-                      <div key={i} className="w-8 h-8 rounded-full border-2 border-background bg-pink-200 overflow-hidden">
-                        <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
+                      <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-[#FFDCE8] overflow-hidden shadow-sm">
+                        <img src={`https://i.pravatar.cc/100?img=${i+25}`} alt="User" />
                       </div>
                     ))}
                   </div>
-                  <p className="text-xs font-bold text-gray-950">500+ Happy Customers</p>
+                  <p className="text-sm font-bold text-[#4A4A4A]">500+ Happy Besties</p>
                 </div>
-                <div className="flex text-yellow-500">
-                  {[1,2,3,4,5].map(i => <Star key={i} size={12} fill="currentColor" />)}
+                <div className="flex text-[#E88BA5]">
+                  {[1,2,3,4,5].map(i => <Star key={i} size={14} fill="currentColor" />)}
                 </div>
               </div>
             </motion.div>
@@ -756,34 +798,34 @@ export default function App() {
         </section>
 
         {/* Trust Badges */}
-        <section className="py-12 bg-background border-y border-pink-200">
+        <section className="py-12 bg-white border-y border-[#FFDCE8]/50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-2xl bg-pink-200/50">
-                <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <Truck size={24} />
+              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-3xl bg-[#FFF8FA] border border-[#FFDCE8]">
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#E88BA5] shadow-sm shrink-0 shadow-[#E88BA5]/10">
+                  <Truck size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-950">Fast Delivery</h4>
-                  <p className="text-xs text-gray-900">Ships within 24-48 hours</p>
+                  <h4 className="font-bold text-[#4A4A4A]">Fast Free Shipping</h4>
+                  <p className="text-[13px] text-[#4A4A4A]/70">On all cute orders over $50</p>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-2xl bg-pink-200/50">
-                <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <ShieldCheck size={24} />
+              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-3xl bg-[#FFF8FA] border border-[#FFDCE8]">
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#E88BA5] shadow-sm shrink-0 shadow-[#E88BA5]/10">
+                  <ShieldCheck size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-950">Cash on Delivery</h4>
-                  <p className="text-xs text-gray-900">Secure payment at doorstep</p>
+                  <h4 className="font-bold text-[#4A4A4A]">100% Satisfaction</h4>
+                  <p className="text-[13px] text-[#4A4A4A]/70">Love it or we'll make it right</p>
                 </div>
               </div>
-              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-2xl bg-pink-200/50">
-                <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center text-primary shadow-sm shrink-0">
-                  <Star size={24} />
+              <div className="flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-4 p-6 rounded-3xl bg-[#FFF8FA] border border-[#FFDCE8]">
+                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#E88BA5] shadow-sm shrink-0 shadow-[#E88BA5]/10">
+                  <Heart size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-gray-950">Happy Customers</h4>
-                  <p className="text-xs text-gray-900">4.9/5 Average Rating</p>
+                  <h4 className="font-bold text-[#4A4A4A]">Made With Love</h4>
+                  <p className="text-[13px] text-[#4A4A4A]/70">Handmade just for you</p>
                 </div>
               </div>
             </div>
@@ -791,31 +833,33 @@ export default function App() {
         </section>
 
         {/* Categories */}
-        <section id="categories" className="py-24 bg-background">
+        <section id="categories" className="py-24 bg-[#FFF8FA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-headline italic text-gray-950 mb-4">Shop by Category</h2>
-              <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+              <h2 className="text-4xl font-headline font-bold text-[#4A4A4A] mb-4 flex items-center justify-center gap-3">
+                <Heart size={32} fill="#FFDCE8" className="text-[#FFDCE8]" /> Shop by Category <Heart size={32} fill="#FFDCE8" className="text-[#FFDCE8]" />
+              </h2>
+              <div className="w-24 h-2 bg-[#FFDCE8] mx-auto rounded-full" />
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {['Jewelry', 'Gift Boxes', 'Accessories'].map((cat, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {['Bracelets', 'Necklaces', 'Earrings', 'Phone Charms', 'Custom Orders', 'Gift Sets'].map((cat, i) => (
                 <motion.div 
                   key={cat}
-                  whileHover={{ y: -10 }}
+                  whileHover={{ y: -5, scale: 1.02 }}
                   onClick={() => setActiveCategory(cat)}
-                  className={`relative h-80 rounded-[2.5rem] overflow-hidden cursor-pointer group ${activeCategory === cat ? 'ring-4 ring-primary ring-offset-4' : ''}`}
+                  className={`relative h-64 rounded-[2rem] overflow-hidden cursor-pointer group shadow-sm ${activeCategory === cat ? 'ring-4 ring-[#E88BA5] ring-offset-4' : ''}`}
                 >
                   <img 
-                    src={cat === 'Jewelry' ? 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800' : cat === 'Gift Boxes' ? 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800' : 'https://images.unsplash.com/photo-1631730359585-38a4935cbb4e?auto=format&fit=crop&q=80&w=800'} 
+                    src={`https://images.unsplash.com/photo-${1600000000000 + i * 1000000}?auto=format&fit=crop&q=80&w=800`} 
                     alt={cat}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-8 left-8">
-                    <h3 className="text-2xl font-headline italic text-white mb-2">{cat}</h3>
-                    <span className="text-xs font-bold text-white uppercase tracking-widest flex items-center gap-2">
-                      Explore Collection <ChevronRight size={14} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#4A4A4A]/80 via-[#4A4A4A]/20 to-transparent" />
+                  <div className="absolute bottom-6 left-6">
+                    <h3 className="text-2xl font-headline font-bold text-white mb-2">{cat}</h3>
+                    <span className="text-xs font-bold text-[#FFDCE8] uppercase tracking-widest flex items-center gap-2">
+                      Explore <ArrowRight size={14} />
                     </span>
                   </div>
                 </motion.div>
@@ -824,20 +868,74 @@ export default function App() {
           </div>
         </section>
 
+        {/* About Section */}
+        <section id="about" className="py-24 bg-[#FFDCE8]/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-[3rem] p-8 md:p-16 shadow-xl shadow-[#FFDCE8]/50 border border-[#FFDCE8]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div className="order-2 lg:order-1 relative">
+                  <div className="aspect-square rounded-[2rem] overflow-hidden">
+                    <img 
+                      src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=1000" 
+                      alt="Handmade Jewelry Creation" 
+                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                  <motion.div 
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute -bottom-8 -right-8 bg-[#FFF8FA] p-6 rounded-3xl shadow-xl border border-[#FFDCE8] flex items-center gap-4"
+                  >
+                    <div className="bg-[#FFDCE8] p-3 rounded-full text-[#E88BA5]">
+                      <Heart size={24} fill="currentColor" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-[#4A4A4A]">100% Handmade</p>
+                      <p className="text-sm text-[#4A4A4A]/70">With love & care</p>
+                    </div>
+                  </motion.div>
+                </div>
+                <div className="order-1 lg:order-2">
+                  <div className="inline-flex items-center gap-2 bg-[#FFF8FA] px-4 py-2 rounded-full mb-6 border border-[#FFDCE8]">
+                    <Smile size={16} className="text-[#E88BA5]" />
+                    <span className="text-[13px] font-bold text-[#E88BA5] tracking-wide uppercase">Our Story</span>
+                  </div>
+                  <h2 className="text-4xl md:text-5xl font-headline font-bold text-[#4A4A4A] mb-6 leading-tight">
+                    Making the world <span className="text-[#E88BA5]">cuter</span>, one bead at a time.
+                  </h2>
+                  <p className="text-lg text-[#4A4A4A]/80 mb-6 leading-relaxed">
+                    Welcome to Lilyy Beads! What started as a small hobby of stringing colorful beads together has blossomed into a beautiful community of cute souls who love wearing their happy hearts on their sleeves.
+                  </p>
+                  <p className="text-lg text-[#4A4A4A]/80 mb-10 leading-relaxed">
+                    Every piece is carefully handmade using premium materials, pastel dreams, and a sprinkle of magic. Whether you are looking for a personalized name bracelet or a chunky kawaii necklace, we make sure each creation brings a smile to your face.
+                  </p>
+                  <div className="flex items-center gap-6">
+                    <img src="https://i.pravatar.cc/100?img=5" alt="Founder" className="w-16 h-16 rounded-full ring-4 ring-[#FFDCE8]" />
+                    <div>
+                      <p className="font-headline font-bold text-xl text-[#4A4A4A]">Lilyy</p>
+                      <p className="text-sm text-[#E88BA5] font-bold uppercase tracking-wider">Founder & Creator</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Shop Section */}
-        <section id="shop" className="py-24 bg-background">
+        <section id="shop" className="py-24 bg-[#FFF8FA]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
               <div>
-                <h2 className="text-4xl font-headline italic text-gray-950 mb-4">Our Featured Scoops</h2>
-                <div className="w-20 h-1 bg-primary rounded-full" />
+                <h2 className="text-4xl font-headline font-bold text-[#4A4A4A] mb-4">Best Sellers 🎀</h2>
+                <div className="w-20 h-2 bg-[#FFDCE8] rounded-full" />
               </div>
               <div className="flex flex-wrap gap-2">
-                {['All', 'Jewelry', 'Gift Boxes', 'Accessories'].map(cat => (
+                {['All', 'Bracelets', 'Necklaces', 'Earrings', 'Phone Charms', 'Custom Orders', 'Gift Sets'].map(cat => (
                   <button 
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${activeCategory === cat ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-pink-200 text-gray-950 hover:bg-pink-300'}`}
+                    className={`px-6 py-2.5 rounded-full text-[13px] font-bold transition-all ${activeCategory === cat ? 'bg-[#E88BA5] text-white shadow-lg shadow-[#E88BA5]/30' : 'bg-[#FFDCE8]/50 text-[#4A4A4A] hover:bg-[#FFDCE8] border border-transparent hover:border-[#F8BBD0]'}`}
                   >
                     {cat}
                   </button>
@@ -859,64 +957,95 @@ export default function App() {
             </div>
 
             {filteredProducts.length === 0 && (
-              <div className="text-center py-20">
-                <p className="text-gray-600 italic">No products found in this category.</p>
+              <div className="text-center py-20 bg-white rounded-3xl border border-[#FFDCE8] shadow-sm">
+                <Heart className="mx-auto text-[#FFDCE8] mb-4" size={48} />
+                <p className="text-[#4A4A4A] font-medium">Sorry bestie, no cute finds in this category yet!</p>
               </div>
             )}
           </div>
         </section>
 
         {/* Testimonials */}
-        <section id="testimonials" className="py-24 bg-pink-100/30">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section id="testimonials" className="py-24 bg-white relative overflow-hidden">
+          <div className="absolute top-10 right-10 opacity-20"><Heart size={64} fill="#FFDCE8" className="text-[#FFDCE8]" /></div>
+          <div className="absolute bottom-10 left-10 opacity-20"><Sparkles size={80} fill="#F8BBD0" className="text-[#F8BBD0]" /></div>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-headline italic text-gray-950 mb-4">Happy Scoopers</h2>
-              <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
+              <h2 className="text-4xl font-headline font-bold text-[#4A4A4A] mb-4">Happy Besties 💕</h2>
+              <div className="w-20 h-2 bg-[#FFDCE8] mx-auto rounded-full" />
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
-                { name: 'Amelia R.', text: "The packaging alone made me cry happy tears. You can tell so much love goes into every scoop!", rating: 5 },
-                { name: 'Leo M.', text: "Ordered a gift box for my bestie and she's obsessed. The jewelry quality is surprisingly premium for the price.", rating: 5 },
-                { name: 'Sarah K.', text: "I've bought three different scoops now and each one feels like a personal treat. Best small biz find of the year!", rating: 5 }
+                { name: 'Amelia R.', text: "The packaging alone made me cry happy tears! You can tell so much love goes into every single bead. I'm obsessed!", rating: 5 },
+                { name: 'Leo M.', text: "Ordered a custom name bracelet for my best friend and it turned out PERFECT. The pastel aesthetic is exactly what we wanted.", rating: 5 },
+                { name: 'Sarah K.', text: "Bought three different phone charms and each one acts as a little dopamine hit every time I look at my phone! Definitely buying again.", rating: 5 }
               ].map((rev, i) => (
-                <div key={i} className="bg-pink-50 p-8 rounded-[2rem] shadow-sm border border-pink-200">
-                  <div className="flex text-yellow-500 mb-4">
-                    {[1,2,3,4,5].map(star => <Star key={star} size={16} fill="currentColor" />)}
+                <motion.div 
+                  key={i} 
+                  whileHover={{ y: -10 }}
+                  className="bg-[#FFF8FA] p-8 rounded-[3rem] shadow-sm border border-[#FFDCE8] relative"
+                >
+                  <div className="absolute -top-6 -right-6 w-16 h-16 bg-white rounded-full flex items-center justify-center text-[#E88BA5] shadow-sm border border-[#FFDCE8]">
+                    <Heart size={24} fill="currentColor" />
                   </div>
-                  <p className="text-gray-900 italic mb-6 leading-relaxed">"{rev.text}"</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-pink-200 flex items-center justify-center font-bold text-primary">
+                  <div className="flex text-[#E88BA5] mb-6">
+                    {[1,2,3,4,5].map(star => <Star key={star} size={18} fill="currentColor" />)}
+                  </div>
+                  <p className="text-[#4A4A4A]/90 font-medium mb-8 leading-relaxed">"{rev.text}"</p>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-[#FFDCE8] flex items-center justify-center font-bold text-[#E88BA5] border-2 border-white shadow-sm">
                       {rev.name[0]}
                     </div>
-                    <span className="font-bold text-gray-950">{rev.name}</span>
+                    <span className="font-bold text-[#4A4A4A]">{rev.name}</span>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
+        {/* Newsletter Section */}
+        <section className="py-24 bg-[#FFDCE8]/30">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-white rounded-[4rem] p-10 md:p-16 text-center shadow-xl shadow-[#FFDCE8]/20 border border-[#FFDCE8] relative overflow-hidden">
+               <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#F8BBD0] via-[#E88BA5] to-[#F8BBD0]" />
+               <h2 className="text-3xl md:text-5xl font-headline font-bold text-[#4A4A4A] mb-4">Join the Lilyy Beads Family 💕</h2>
+               <p className="text-lg text-[#4A4A4A]/70 mb-10 max-w-xl mx-auto">Get 10% off your first cute order, plus early access to new collections and exclusive discounts!</p>
+               <div className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                 <input 
+                   type="email" 
+                   placeholder="Enter your email bestie" 
+                   className="bg-[#FFF8FA] border-2 border-[#FFDCE8] rounded-full px-6 py-4 text-[15px] flex-1 focus:ring-4 focus:ring-[#FFDCE8] focus:border-[#E88BA5] transition-all outline-none text-[#4A4A4A] placeholder:text-[#4A4A4A]/40 font-medium"
+                 />
+                 <button className="bg-[#E88BA5] text-white px-8 py-4 rounded-full font-bold shadow-md shadow-[#E88BA5]/20 hover:scale-105 transition-all">
+                   Subscribe
+                 </button>
+               </div>
+            </div>
+          </div>
+        </section>
+
         {/* Instagram Gallery */}
-        <section className="py-24 bg-background">
+        <section className="py-24 bg-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-center mb-12">
-              <h2 className="text-3xl font-headline italic text-gray-950">Follow the Sparkle</h2>
-              <a href="#" className="text-primary font-bold text-sm flex items-center gap-2 hover:underline">
-                @theluckyscoop <Instagram size={18} />
+            <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-4">
+              <h2 className="text-4xl font-headline font-bold text-[#4A4A4A]">Follow the Sparkle ✨</h2>
+              <a href="#" className="bg-[#FFF8FA] text-[#E88BA5] px-6 py-3 rounded-full font-bold text-sm flex items-center gap-2 hover:bg-[#FFDCE8] transition-colors border border-[#FFDCE8]">
+                <Instagram size={18} /> @lilyybeads
               </a>
             </div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[1,2,3,4].map(i => (
-                <div key={i} className="aspect-square rounded-3xl overflow-hidden group relative">
+                <div key={i} className="aspect-square rounded-[2rem] overflow-hidden group relative shadow-sm border border-[#FFDCE8]">
                   <img 
-                    src={`https://images.unsplash.com/photo-${1515562141207 + i}-7a88fb7ce338?auto=format&fit=crop&q=80&w=600`} 
+                    src={`https://images.unsplash.com/photo-${1635767798638 + i * 100}?auto=format&fit=crop&q=80&w=600`} 
                     alt="Instagram" 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Heart className="text-white" fill="white" size={32} />
+                  <div className="absolute inset-0 bg-[#E88BA5]/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <Heart className="text-white" fill="white" size={36} />
                   </div>
                 </div>
               ))}
@@ -926,67 +1055,72 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white pt-20 pb-10">
+      <footer className="bg-[#FFF8FA] pt-24 pb-12 border-t border-[#FFDCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
             <div className="col-span-1 md:col-span-1">
-              <span className="text-3xl font-headline italic text-white tracking-tight mb-6 block">The Lucky Scoop</span>
-              <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                Bringing magic to your doorstep, one curated box at a time. Small business, big smiles 💖
+              <span className="text-3xl font-headline font-bold text-[#E88BA5] tracking-tight mb-6 flex items-center gap-2">
+                Lilyy Beads <Sparkles size={24} className="text-[#F8BBD0]" />
+              </span>
+              <p className="text-[#4A4A4A]/70 text-sm leading-relaxed mb-8">
+                Handmade charms, beads, and cute accessories. Small business run with big dreams 🎀
               </p>
-              <div className="flex space-x-4">
-                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <div className="flex space-x-3">
+                <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#E88BA5] hover:bg-[#E88BA5] hover:text-white transition-colors shadow-sm border border-[#FFDCE8]">
                   <Instagram size={18} />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+                <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#E88BA5] hover:bg-[#E88BA5] hover:text-white transition-colors shadow-sm border border-[#FFDCE8]">
                   <Facebook size={18} />
                 </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
-                  <Twitter size={18} />
+                <a href="#" className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-[#E88BA5] hover:bg-[#E88BA5] hover:text-white transition-colors shadow-sm border border-[#FFDCE8]">
+                  <MessageCircle size={18} />
                 </a>
               </div>
             </div>
             
             <div>
-              <h4 className="font-bold text-lg mb-6">Quick Links</h4>
-              <ul className="space-y-4 text-gray-300 text-sm">
-                <li><a href="#" className="hover:text-white transition-colors">Home</a></li>
-                <li><a href="#shop" className="hover:text-white transition-colors">Shop All</a></li>
-                <li><a href="#categories" className="hover:text-white transition-colors">Categories</a></li>
-                <li><a href="#testimonials" className="hover:text-white transition-colors">Reviews</a></li>
+              <h4 className="font-bold text-[#4A4A4A] text-lg mb-6">Explore</h4>
+              <ul className="space-y-4 text-[#4A4A4A]/70 text-sm font-medium">
+                <li><a href="#" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Shop All</a></li>
+                <li><a href="#categories" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Custom Orders</a></li>
+                <li><a href="#about" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Our Story</a></li>
+                <li><a href="#testimonials" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Reviews</a></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-bold text-lg mb-6">Support</h4>
-              <ul className="space-y-4 text-gray-300 text-sm">
-                <li><a href="#" className="hover:text-white transition-colors">Shipping Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Refund Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact Us</a></li>
+              <h4 className="font-bold text-[#4A4A4A] text-lg mb-6">Customer Care</h4>
+              <ul className="space-y-4 text-[#4A4A4A]/70 text-sm font-medium">
+                <li><a href="#" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Contact Us</a></li>
+                <li><a href="#" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> FAQs</a></li>
+                <li><a href="#" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Shipping & Returns</a></li>
+                <li><a href="#" className="hover:text-[#E88BA5] transition-colors flex items-center gap-2"><ArrowRight size={14} className="text-[#F8BBD0]" /> Size Guide</a></li>
               </ul>
             </div>
             
             <div>
-              <h4 className="font-bold text-lg mb-6">Newsletter</h4>
-              <p className="text-gray-300 text-sm mb-4">Join our journey and get 10% off your first scoop!</p>
-              <div className="flex gap-2">
-                <input 
-                  type="email" 
-                  placeholder="Your email" 
-                  className="bg-white/10 border-none rounded-xl px-4 py-3 text-sm flex-1 focus:ring-2 focus:ring-primary"
-                />
-                <button className="bg-primary text-white p-3 rounded-xl hover:bg-primary/90 transition-colors">
-                  <ArrowRight size={20} />
-                </button>
-              </div>
+              <h4 className="font-bold text-[#4A4A4A] text-lg mb-6">Contact</h4>
+              <ul className="space-y-4 text-[#4A4A4A]/70 text-sm font-medium">
+                <li><a href="mailto:hello@lilyybeads.com" className="hover:text-[#E88BA5] transition-colors">hello@lilyybeads.com</a></li>
+                <li><span className="text-[#4A4A4A]/50">Mon - Fri, 9am - 5pm</span></li>
+                <li className="pt-4">
+                  <div className="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-[#FFDCE8] text-[#E88BA5] shadow-sm">
+                    <CheckCircle2 size={16} /> Secure Checkout
+                  </div>
+                </li>
+              </ul>
             </div>
           </div>
           
-          <div className="pt-10 border-t border-white/10 text-center">
-            <p className="text-gray-500 text-xs uppercase tracking-[0.3em]">
-              © 2024 THE LUCKY SCOOP. SMALL BUSINESS, BIG SMILES 💖
+          <div className="pt-8 border-t border-[#FFDCE8] text-center flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-[#4A4A4A]/50 text-xs font-medium uppercase tracking-widest">
+              © 2024 LILYY BEADS. MADE WITH 💖
             </p>
+            <div className="flex gap-4">
+              <span className="w-8 h-5 bg-[#FFDCE8] rounded-md opacity-50"></span>
+              <span className="w-8 h-5 bg-[#FFDCE8] rounded-md opacity-50"></span>
+              <span className="w-8 h-5 bg-[#FFDCE8] rounded-md opacity-50"></span>
+            </div>
           </div>
         </div>
       </footer>
@@ -996,7 +1130,7 @@ export default function App() {
         href="https://wa.me/1234567890" 
         target="_blank" 
         rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-40 bg-[#E88BA5] text-white w-14 h-14 rounded-full shadow-lg shadow-[#E88BA5]/40 hover:scale-110 transition-transform duration-300 flex items-center justify-center border-2 border-white"
       >
         <MessageCircle size={28} />
       </a>

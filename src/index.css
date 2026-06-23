@@ -1,22 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-headline: "Cormorant Garamond", serif;
-  --font-body: "Inter", sans-serif;
+  --font-headline: "Fredoka", sans-serif;
+  --font-body: "Poppins", sans-serif;
 
-  --color-primary: #B85C6F; /* Deeper Rose */
-  --color-primary-container: #FADADD;
-  --color-on-primary-container: #5E1F2B;
+  --color-primary: #F8BBD0; /* Soft Pastel Pink */
+  --color-secondary: #FFDCE8;
+  --color-accent: #E88BA5;
+  --color-text-main: #4A4A4A;
   
-  --color-background: #F2E8E8; /* Dusty White/Pink */
-  --color-beige-100: #D9C5B2;
-  --color-beige-200: #B8A089;
+  --color-background: #FFF8FA;
 }
 
 @layer base {
   body {
-    @apply bg-background text-gray-900;
+    @apply bg-background text-[#4A4A4A] font-body;
   }
 }
 
