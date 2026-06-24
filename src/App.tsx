@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useId } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ShoppingBag,
@@ -25,139 +25,83 @@ import {
   Facebook,
   Twitter,
   Sparkles,
-  Smile
+  Smile,
+  ShieldAlert,
+  SearchCode,
+  Package,
+  MapPin,
+  Clock,
+  ExternalLink
 } from 'lucide-react';
-
-// --- Types ---
-
-interface Product {
-  id: string;
-  name: string;
-  price: number;
-  category: 'Bracelets' | 'Necklaces' | 'Earrings' | 'Phone Charms' | 'Custom Orders' | 'Gift Sets';
-  image: string;
-  isTrending?: boolean;
-  stock: number;
-  discount?: number;
-}
-
-interface CartItem extends Product {
-  quantity: number;
-}
-
-interface OrderDetails {
-  id: string;
-  items: CartItem[];
-  total: number;
-  customer: {
-    name: string;
-    email: string;
-    phone: string;
-    address: string;
-  };
-}
-
-// --- Constants ---
-
-const PRODUCTS: Product[] = [
-  {
-    id: '1',
-    name: 'Strawberry Milkshake Bracelet',
-    price: 22.00,
-    category: 'Bracelets',
-    image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=800',
-    isTrending: true,
-    stock: 5,
-  },
-  {
-    id: '2',
-    name: 'Cherry Blossom Necklace',
-    price: 35.00,
-    category: 'Necklaces',
-    image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=800',
-    stock: 12,
-    discount: 15,
-  },
-  {
-    id: '3',
-    name: 'Starry Sky Phone Charm',
-    price: 15.00,
-    category: 'Phone Charms',
-    image: 'https://images.unsplash.com/photo-1631730359585-38a4935cbb4e?auto=format&fit=crop&q=80&w=800',
-    stock: 8,
-  },
-  {
-    id: '4',
-    name: 'Pearl Daisy Earrings',
-    price: 25.00,
-    category: 'Earrings',
-    image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=800',
-    stock: 6,
-  },
-  {
-    id: '5',
-    name: 'Custom Name Bead Bracelet',
-    price: 28.00,
-    category: 'Custom Orders',
-    image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=800',
-    isTrending: true,
-    stock: 10,
-  },
-  {
-    id: '6',
-    name: 'Cloud Nine Gift Set',
-    price: 45.00,
-    category: 'Gift Sets',
-    image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=800',
-    stock: 4,
-  },
-  {
-    id: '7',
-    name: 'Kawaii Bear Necklace',
-    price: 32.00,
-    category: 'Necklaces',
-    image: 'https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&q=80&w=800',
-    stock: 7,
-  },
-  {
-    id: '8',
-    name: 'Peachy Heart Earrings',
-    price: 18.00,
-    category: 'Earrings',
-    image: 'https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&q=80&w=800',
-    stock: 3,
-  }
-];
+import { Product, CartItem, OrderDetails, Category } from './types';
+import { 
+  fetchProducts, 
+  fetchCategories, 
+  createOrder, 
+  fetchOrders 
+} from './firebaseService';
+import { AdminPanel } from './components/AdminPanel';
+import { WishlistDrawer } from './components/WishlistDrawer';
+import { OrderTrackingModal } from './components/OrderTrackingModal';
 
 // --- Components ---
 
-const Navbar = ({ cartCount, onOpenCart, onOpenWishlist }: { cartCount: number; onOpenCart: () => void; onOpenWishlist: () => void }) => {
+
+const Navbar = ({ 
+  cartCount, 
+  onOpenCart, 
+  onOpenWishlist,
+  onOpenTrackOrder,
+  onOpenAdmin
+}: { 
+  cartCount: number; 
+  onOpenCart: () => void; 
+  onOpenWishlist: () => void; 
+  onOpenTrackOrder: () => void;
+  onOpenAdmin: () => void;
+}) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <nav className="sticky top-0 z-40 w-full bg-white/70 backdrop-blur-xl border-b border-[#FFDCE8] shadow-sm">
+    <nav className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-xl border-b border-[#FFDCE8] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20 gap-2">
           <div className="flex items-center min-w-0">
-            <span className="text-2xl sm:text-3xl font-headline font-bold text-[#E88BA5] tracking-tight truncate flex items-center gap-2">
+            <a href="#" className="text-2xl sm:text-3xl font-headline font-bold text-[#E88BA5] tracking-tight truncate flex items-center gap-2">
               <Sparkles size={24} className="text-[#F8BBD0]" /> Lilyy Beads
-            </span>
+            </a>
           </div>
           
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Home</a>
-            <a href="#shop" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Shop</a>
-            <a href="#categories" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Custom Orders</a>
-            <a href="#about" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">About</a>
-            <a href="#contact" className="text-[15px] font-medium text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Contact</a>
+            <a href="#" className="text-[15px] font-bold text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Home</a>
+            <a href="#shop" className="text-[15px] font-bold text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Shop</a>
+            <a href="#categories" className="text-[15px] font-bold text-[#4A4A4A] hover:text-[#E88BA5] transition-colors">Custom Orders</a>
+            <button 
+              onClick={onOpenTrackOrder} 
+              className="text-[15px] font-bold text-[#4A4A4A] hover:text-[#E88BA5] transition-colors bg-transparent border-none cursor-pointer"
+            >
+              Track Order 📦
+            </button>
+            <button 
+              onClick={onOpenAdmin} 
+              className="text-[15px] font-bold text-[#E88BA5] hover:text-[#F8BBD0] bg-[#FFF8FA] border border-[#FFDCE8] px-4 py-1.5 rounded-full shadow-sm hover:scale-105 transition-all"
+            >
+              Admin Panel 🎀
+            </button>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <button className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all">
-              <Search size={22} />
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <button 
+              onClick={onOpenTrackOrder}
+              className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all md:hidden"
+              title="Track Order"
+            >
+              <Package size={22} />
             </button>
-            <button onClick={onOpenWishlist} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative">
+            <button onClick={onOpenWishlist} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative" title="Wishlist">
               <Heart size={22} />
             </button>
-            <button onClick={onOpenCart} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative">
+            <button onClick={onOpenCart} className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all relative" title="Shopping Cart">
               <ShoppingBag size={22} />
               {cartCount > 0 && (
                 <span className="absolute top-0 right-0 bg-[#E88BA5] text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white shadow-sm">
@@ -165,9 +109,73 @@ const Navbar = ({ cartCount, onOpenCart, onOpenWishlist }: { cartCount: number; 
                 </span>
               )}
             </button>
+            
+            {/* Hamburger menu for mobile */}
+            <button 
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className="p-2 text-[#4A4A4A] hover:text-[#E88BA5] hover:bg-[#FFDCE8]/50 rounded-full transition-all md:hidden"
+              title="Toggle Menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Mobile navigation panel */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="md:hidden border-t border-[#FFDCE8] bg-white overflow-hidden shadow-inner"
+          >
+            <div className="px-6 py-6 space-y-4 flex flex-col text-left">
+              <a 
+                href="#" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-base font-bold text-[#4A4A4A] hover:text-[#E88BA5] py-2 transition-colors border-b border-[#FFDCE8]/40 flex items-center justify-between"
+              >
+                Home 🌸 <ChevronRight size={16} className="text-[#FFDCE8]" />
+              </a>
+              <a 
+                href="#shop" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-base font-bold text-[#4A4A4A] hover:text-[#E88BA5] py-2 transition-colors border-b border-[#FFDCE8]/40 flex items-center justify-between"
+              >
+                Shop Collection 🎀 <ChevronRight size={16} className="text-[#FFDCE8]" />
+              </a>
+              <a 
+                href="#categories" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-base font-bold text-[#4A4A4A] hover:text-[#E88BA5] py-2 transition-colors border-b border-[#FFDCE8]/40 flex items-center justify-between"
+              >
+                Custom Orders 💕 <ChevronRight size={16} className="text-[#FFDCE8]" />
+              </a>
+              <button 
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenTrackOrder();
+                }}
+                className="text-base font-bold text-[#4A4A4A] hover:text-[#E88BA5] py-2 transition-colors border-b border-[#FFDCE8]/40 flex items-center justify-between bg-transparent border-none text-left w-full cursor-pointer"
+              >
+                Track Your Order 📦 <ChevronRight size={16} className="text-[#FFDCE8]" />
+              </button>
+              <button 
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onOpenAdmin();
+                }}
+                className="w-full text-center bg-[#FFF8FA] border-2 border-[#FFDCE8] hover:bg-[#FFDCE8]/20 text-[#E88BA5] py-3.5 rounded-2xl font-bold transition-all text-[15px] shadow-sm flex items-center justify-center gap-2 mt-4"
+              >
+                Admin Panel 🎀
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
@@ -219,9 +227,13 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onBuyNo
         <p className="text-[11px] font-semibold text-[#E88BA5] mb-2 px-3 py-1 bg-[#FFDCE8]/40 inline-block rounded-full">{product.category}</p>
         <h3 className="font-bold text-[17px] text-[#4A4A4A] mb-2 leading-tight group-hover:text-[#E88BA5] transition-colors">{product.name}</h3>
         <div className="flex items-center gap-2 mb-5">
-          <span className="text-xl font-headline font-bold text-[#4A4A4A]">${product.price.toFixed(2)}</span>
-          {product.discount && (
-            <span className="text-sm font-medium text-[#4A4A4A]/50 line-through">${(product.price * (1 + product.discount/100)).toFixed(2)}</span>
+          {product.salePrice ? (
+            <>
+              <span className="text-xl font-headline font-bold text-[#E88BA5]">${product.salePrice.toFixed(2)}</span>
+              <span className="text-sm font-medium text-[#4A4A4A]/50 line-through">${product.price.toFixed(2)}</span>
+            </>
+          ) : (
+            <span className="text-xl font-headline font-bold text-[#4A4A4A]">${product.price.toFixed(2)}</span>
           )}
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -358,6 +370,7 @@ const CartDrawer = ({ isOpen, onClose, items, onUpdateQuantity, onRemove, onChec
 
 const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boolean; onClose: () => void; cart: CartItem[]; onOrderComplete: (order: OrderDetails) => void }) => {
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -371,25 +384,36 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step === 1) {
       setStep(2);
     } else {
-      const orderId = `TLS-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
-      onOrderComplete({
-        id: orderId,
-        items: cart,
-        total: subtotal,
-        customer: formData
-      });
+      setIsSubmitting(true);
+      try {
+        const orderId = `TLS-${Math.floor(100000 + Math.random() * 900000)}`;
+        const created = await createOrder({
+          id: orderId,
+          items: cart,
+          total: subtotal,
+          status: 'Pending',
+          paymentStatus: 'Pending',
+          createdAt: new Date().toISOString(),
+          customer: formData
+        });
+        onOrderComplete(created);
+      } catch (err) {
+        console.error('Checkout failed', err);
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-4">
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -401,16 +425,16 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
             initial={{ scale: 0.9, opacity: 0, y: 20 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            className="relative w-full max-w-2xl bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-[#FFDCE8]"
+            className="relative w-full max-w-2xl bg-white rounded-[1.5rem] sm:rounded-[3rem] shadow-2xl overflow-hidden flex flex-col max-h-[95vh] sm:max-h-[90vh] border border-[#FFDCE8]"
           >
-            <div className="p-6 border-b border-[#FFDCE8] flex justify-between items-center bg-[#FFF8FA]">
+            <div className="p-4 sm:p-6 border-b border-[#FFDCE8] flex justify-between items-center bg-[#FFF8FA]">
               <h2 className="text-xl font-bold text-[#4A4A4A]">Checkout 💕</h2>
               <button onClick={onClose} className="p-2 hover:bg-[#FFDCE8] rounded-full transition-colors text-[#E88BA5]">
                 <X size={24} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-8">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-8">
               <div className="flex justify-center mb-8">
                 <div className="flex items-center">
                   <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold transition-colors shadow-sm ${step >= 1 ? 'bg-[#E88BA5] text-white' : 'bg-[#FFDCE8]/50 text-[#4A4A4A]/50'}`}>1</div>
@@ -488,7 +512,7 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
                       <CheckCircle2 className="text-[#E88BA5]" size={28} />
                     </div>
                     
-                    <div className="bg-[#FFF8FA] p-8 rounded-[2rem] space-y-4 border border-[#FFDCE8]">
+                    <div className="bg-[#FFF8FA] p-4 sm:p-8 rounded-[1.5rem] sm:rounded-[2rem] space-y-4 border border-[#FFDCE8]">
                       <h4 className="font-bold text-[#4A4A4A] text-sm uppercase tracking-wider mb-6 flex items-center gap-2"><Heart size={16} className="text-[#E88BA5]"/> Order Summary</h4>
                       <div className="space-y-3">
                         {cart.map(item => (
@@ -518,9 +542,10 @@ const CheckoutModal = ({ isOpen, onClose, cart, onOrderComplete }: { isOpen: boo
                   )}
                   <button 
                     type="submit"
-                    className="flex-[2] bg-[#E88BA5] text-white py-4 rounded-2xl font-bold shadow-lg shadow-[#E88BA5]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                    disabled={isSubmitting}
+                    className="flex-[2] bg-[#E88BA5] disabled:bg-[#FFDCE8] disabled:text-[#4A4A4A]/50 text-white py-4 rounded-2xl font-bold shadow-lg shadow-[#E88BA5]/20 hover:scale-[1.02] active:scale-[0.98] transition-all"
                   >
-                    {step === 1 ? 'Continue to Payment' : 'Complete Order 💖'}
+                    {isSubmitting ? 'Processing Order...' : step === 1 ? 'Continue to Payment' : 'Complete Order 💖'}
                   </button>
                 </div>
               </form>
@@ -603,6 +628,35 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
+  // Dynamic Catalog States
+  const [products, setProducts] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [isLoadingCatalog, setIsLoadingCatalog] = useState(true);
+  const [isTrackingOpen, setIsTrackingOpen] = useState(false);
+  const [isAdminOpen, setIsAdminOpen] = useState(false);
+  const [isWishlistOpen, setIsWishlistOpen] = useState(false);
+
+  const loadCatalogData = async () => {
+    setIsLoadingCatalog(true);
+    try {
+      const [prodList, catList] = await Promise.all([
+        fetchProducts(),
+        fetchCategories()
+      ]);
+      setProducts(prodList);
+      setCategories(catList);
+    } catch (err) {
+      console.error('Error loading catalog', err);
+    } finally {
+      setIsLoadingCatalog(false);
+    }
+  };
+
+  // Load initial products and categories from Firestore
+  useEffect(() => {
+    loadCatalogData();
+  }, []);
+
   // Load cart from localStorage
   useEffect(() => {
     try {
@@ -682,12 +736,12 @@ export default function App() {
   };
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter(p => {
+    return products.filter(p => {
       const matchesCategory = activeCategory === 'All' || p.category === activeCategory;
       const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [activeCategory, searchQuery, products]);
 
   if (lastOrder) {
     return (
@@ -695,7 +749,9 @@ export default function App() {
         <Navbar 
           cartCount={0} 
           onOpenCart={() => setIsCartOpen(true)} 
-          onOpenWishlist={() => {}} 
+          onOpenWishlist={() => setIsWishlistOpen(true)} 
+          onOpenTrackOrder={() => setIsTrackingOpen(true)}
+          onOpenAdmin={() => setIsAdminOpen(true)}
         />
         <OrderSuccess order={lastOrder} onContinue={() => setLastOrder(null)} />
       </div>
@@ -707,7 +763,9 @@ export default function App() {
       <Navbar 
         cartCount={cart.reduce((acc, item) => acc + item.quantity, 0)} 
         onOpenCart={() => setIsCartOpen(true)}
-        onOpenWishlist={() => {}}
+        onOpenWishlist={() => setIsWishlistOpen(true)}
+        onOpenTrackOrder={() => setIsTrackingOpen(true)}
+        onOpenAdmin={() => setIsAdminOpen(true)}
       />
 
       <main>
@@ -843,21 +901,21 @@ export default function App() {
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {['Bracelets', 'Necklaces', 'Earrings', 'Phone Charms', 'Custom Orders', 'Gift Sets'].map((cat, i) => (
+              {categories.map((cat, i) => (
                 <motion.div 
-                  key={cat}
+                  key={cat.id}
                   whileHover={{ y: -5, scale: 1.02 }}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`relative h-64 rounded-[2rem] overflow-hidden cursor-pointer group shadow-sm ${activeCategory === cat ? 'ring-4 ring-[#E88BA5] ring-offset-4' : ''}`}
+                  onClick={() => setActiveCategory(cat.name)}
+                  className={`relative h-64 rounded-[2rem] overflow-hidden cursor-pointer group shadow-sm ${activeCategory === cat.name ? 'ring-4 ring-[#E88BA5] ring-offset-4' : ''}`}
                 >
                   <img 
-                    src={`https://images.unsplash.com/photo-${1600000000000 + i * 1000000}?auto=format&fit=crop&q=80&w=800`} 
-                    alt={cat}
+                    src={cat.image} 
+                    alt={cat.name}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#4A4A4A]/80 via-[#4A4A4A]/20 to-transparent" />
                   <div className="absolute bottom-6 left-6">
-                    <h3 className="text-2xl font-headline font-bold text-white mb-2">{cat}</h3>
+                    <h3 className="text-2xl font-headline font-bold text-white mb-2">{cat.name}</h3>
                     <span className="text-xs font-bold text-[#FFDCE8] uppercase tracking-widest flex items-center gap-2">
                       Explore <ArrowRight size={14} />
                     </span>
@@ -931,7 +989,7 @@ export default function App() {
                 <div className="w-20 h-2 bg-[#FFDCE8] rounded-full" />
               </div>
               <div className="flex flex-wrap gap-2">
-                {['All', 'Bracelets', 'Necklaces', 'Earrings', 'Phone Charms', 'Custom Orders', 'Gift Sets'].map(cat => (
+                {['All', ...categories.map(c => c.name)].map(cat => (
                   <button 
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
@@ -1153,6 +1211,26 @@ export default function App() {
         onClose={() => setIsCheckoutOpen(false)} 
         cart={cart}
         onOrderComplete={handleOrderComplete}
+      />
+
+      <WishlistDrawer 
+        isOpen={isWishlistOpen}
+        onClose={() => setIsWishlistOpen(false)}
+        wishlistIds={wishlist}
+        products={products}
+        onRemoveFromWishlist={(prod) => toggleWishlist(prod)}
+        onAddToCart={addToCart}
+      />
+
+      <OrderTrackingModal 
+        isOpen={isTrackingOpen}
+        onClose={() => setIsTrackingOpen(false)}
+      />
+
+      <AdminPanel 
+        isOpen={isAdminOpen}
+        onClose={() => setIsAdminOpen(false)}
+        onRefreshData={loadCatalogData}
       />
     </div>
   );
